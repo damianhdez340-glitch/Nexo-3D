@@ -2,234 +2,671 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d12">
-  <title>NEXO 3D | Impresión 3D</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080c12">
+<title>NEXO 3D | Diseño que cobra forma</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #080d12;
-      color: #f5f7fa;
-    }
+:root {
+  --bg:#080c12;
+  --panel:#101923;
+  --panel2:#151f2a;
+  --green:#43edaa;
+  --muted:#9baab8;
+  --border:rgba(255,255,255,.09);
+}
 
-    header {
-      padding: 24px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #202b32;
-    }
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
-    .logo {
-      font-size: 27px;
-      font-weight: 900;
-      letter-spacing: 2px;
-    }
+html { scroll-behavior:smooth; }
 
-    .logo span {
-      color: #42e6a4;
-    }
+body {
+  background:var(--bg);
+  color:#fff;
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+}
 
-    .tag {
-      color: #42e6a4;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
+a { color:inherit; text-decoration:none; }
 
-    .hero {
-      padding: 75px 7% 45px;
-      text-align: center;
-    }
+button { font:inherit; }
 
-    .hero h1 {
-      font-size: clamp(38px, 7vw, 65px);
-      margin-bottom: 15px;
-    }
+.container {
+  width:min(1150px,90%);
+  margin:auto;
+}
 
-    .hero h1 span {
-      color: #42e6a4;
-    }
+/* NAVBAR */
 
-    .hero p {
-      color: #aab5bf;
-      line-height: 1.7;
-    }
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(8,12,18,.85);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
 
-    .catalog {
-      padding: 35px 7% 80px;
-    }
+.nav {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
 
-    .catalog h2 {
-      font-size: 27px;
-      margin-bottom: 25px;
-    }
+.logo {
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:-1.5px;
+}
 
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 320px));
-      gap: 25px;
-    }
+.logo span { color:var(--green); }
 
-    .product {
-      background: #111a22;
-      border: 1px solid #26343d;
-      border-radius: 18px;
-      overflow: hidden;
-      transition: transform .2s, border-color .2s;
-    }
+.nav-links {
+  display:flex;
+  gap:28px;
+  color:var(--muted);
+  font-size:13px;
+}
 
-    .product:hover {
-      transform: translateY(-5px);
-      border-color: #42e6a4;
-    }
+.nav-links a:hover { color:var(--green); }
 
-    .product img {
-      width: 100%;
-      height: 240px;
-      object-fit: contain;
-      display: block;
-      background: #e8e8e8;
-      padding: 10px;
-    }
+.nav-button {
+  background:var(--green);
+  color:#07130d;
+  border-radius:10px;
+  padding:12px 17px;
+  font-size:13px;
+  font-weight:800;
+}
 
-    .product-info {
-      padding: 20px;
-    }
+/* HERO */
 
-    .product-info h3 {
-      font-size: 21px;
-      margin-bottom: 10px;
-    }
+.hero {
+  min-height:510px;
+  display:flex;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(67,237,170,.13),transparent 55%);
+}
 
-    .description {
-      color: #aab5bf;
-      font-size: 14px;
-      line-height: 1.6;
-    }
+.hero-content {
+  position:relative;
+  z-index:1;
+  width:100%;
+  padding:85px 0;
+}
 
-    .price {
-      color: #42e6a4;
-      font-size: 25px;
-      font-weight: bold;
-      margin: 18px 0;
-    }
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  border:1px solid rgba(67,237,170,.3);
+  color:var(--green);
+  background:rgba(67,237,170,.07);
+  border-radius:30px;
+  padding:10px 16px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:25px;
+}
 
-    .button {
-      display: block;
-      width: 100%;
-      text-align: center;
-      padding: 14px;
-      border: none;
-      border-radius: 9px;
-      background: #42e6a4;
-      color: #07110d;
-      font-size: 15px;
-      font-weight: bold;
-      text-decoration: none;
-      cursor: pointer;
-    }
+.dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+}
 
-    .button:hover {
-      background: #70f4bd;
-    }
+.hero h1 {
+  font-size:clamp(43px,8vw,83px);
+  line-height:1.04;
+  letter-spacing:-5px;
+  font-weight:900;
+  margin-bottom:22px;
+}
 
-    .notice {
-      color: #aab5bf;
-      font-size: 12px;
-      margin-top: 13px;
-    }
+.hero h1 span {
+  color:var(--green);
+}
 
-    footer {
-      padding: 30px 7%;
-      border-top: 1px solid #202b32;
-      color: #84919c;
-      text-align: center;
-      font-size: 13px;
-    }
+.hero p {
+  max-width:550px;
+  margin:0 auto;
+  color:var(--muted);
+  line-height:1.8;
+  font-size:15px;
+}
 
-    @media (max-width: 500px) {
-      header {
-        padding: 20px;
-      }
+.hero-actions {
+  display:flex;
+  justify-content:center;
+  gap:13px;
+  flex-wrap:wrap;
+  margin-top:32px;
+}
 
-      .hero {
-        padding: 55px 20px 30px;
-      }
+.primary-btn,.secondary-btn {
+  padding:15px 23px;
+  border-radius:11px;
+  font-size:13px;
+  font-weight:800;
+  transition:.25s;
+}
 
-      .catalog {
-        padding: 30px 20px 60px;
-      }
-    }
-  </style>
+.primary-btn {
+  background:var(--green);
+  color:#07130d;
+}
+
+.secondary-btn {
+  border:1px solid var(--border);
+  background:var(--panel);
+}
+
+.primary-btn:hover,.secondary-btn:hover {
+  transform:translateY(-4px);
+}
+
+/* FEATURES */
+
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  padding:15px 0 75px;
+}
+
+.feature {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:22px;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  transition:.25s;
+}
+
+.feature:hover {
+  border-color:var(--green);
+  transform:translateY(-4px);
+}
+
+.feature-icon {
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  background:rgba(67,237,170,.1);
+  border-radius:12px;
+  font-size:21px;
+}
+
+.feature strong {
+  display:block;
+  font-size:13px;
+  margin-bottom:5px;
+}
+
+.feature small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* CATALOG */
+
+.catalog {
+  padding:35px 0 100px;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:15px;
+  margin-bottom:30px;
+}
+
+.section-heading h2 {
+  font-size:32px;
+  letter-spacing:-1.5px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:9px;
+}
+
+.section-label {
+  color:var(--green);
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,320px));
+  gap:22px;
+}
+
+.product {
+  background:linear-gradient(145deg,#131e29,#0e151e);
+  border:1px solid var(--border);
+  border-radius:19px;
+  overflow:hidden;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  animation:appear .8s both;
+}
+
+.product:hover {
+  transform:translateY(-8px);
+  border-color:rgba(67,237,170,.55);
+  box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+/* IMAGE: ADAPTABLE */
+
+.image-wrap {
+  height:270px;
+  width:100%;
+  overflow:hidden;
+  position:relative;
+  background:#e8e8e8;
+}
+
+.image-wrap img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  display:block;
+  transition:transform .5s;
+}
+
+.product:hover .image-wrap img {
+  transform:scale(1.07);
+}
+
+.product-tag {
+  position:absolute;
+  top:14px;
+  left:14px;
+  background:rgba(8,12,18,.85);
+  backdrop-filter:blur(10px);
+  color:var(--green);
+  border:1px solid rgba(67,237,170,.3);
+  border-radius:30px;
+  padding:8px 11px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.product-info { padding:21px; }
+
+.product-info h3 {
+  font-size:20px;
+  margin-bottom:9px;
+}
+
+.description {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.details {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:17px;
+}
+
+.detail {
+  padding:8px 10px;
+  border-radius:8px;
+  background:rgba(255,255,255,.05);
+  color:#c6d1d9;
+  font-size:10px;
+}
+
+.price {
+  color:var(--green);
+  font-size:26px;
+  font-weight:900;
+  margin:20px 0;
+}
+
+.order-btn {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  background:var(--green);
+  color:#06120c;
+  border-radius:10px;
+  padding:14px;
+  font-size:12px;
+  font-weight:900;
+  transition:.2s;
+}
+
+.order-btn:hover {
+  background:#85ffd0;
+  transform:scale(1.02);
+}
+
+.disclaimer {
+  color:#788795;
+  font-size:10px;
+  line-height:1.6;
+  margin-top:13px;
+}
+
+/* ABOUT */
+
+.about {
+  padding:65px 0;
+  border-top:1px solid var(--border);
+  background:linear-gradient(120deg,rgba(67,237,170,.06),transparent);
+}
+
+.about-content {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
+}
+
+.about h2 {
+  font-size:36px;
+  margin-bottom:18px;
+  letter-spacing:-1px;
+}
+
+.about h2 span { color:var(--green); }
+
+.about p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+.about-box {
+  padding:28px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:18px;
+}
+
+.about-item {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+
+.about-item:last-child { border:0; }
+
+/* FOOTER */
+
+footer {
+  padding:35px 0;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:11px;
+  text-align:center;
+}
+
+.footer-logo {
+  font-size:22px;
+  font-weight:900;
+  color:#fff;
+  margin-bottom:12px;
+}
+
+.footer-logo span { color:var(--green); }
+
+/* ANIMATIONS */
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(22px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@keyframes floating {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-9px); }
+}
+
+.hero .eyebrow { animation:floating 4s ease-in-out infinite; }
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .7s,transform .7s;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:700px) {
+  .nav-links { display:none; }
+  .hero h1 { letter-spacing:-2.5px; }
+  .features { grid-template-columns:1fr; }
+  .about-content { grid-template-columns:1fr; }
+  .section-heading { align-items:start; flex-direction:column; }
+  .products { grid-template-columns:1fr; }
+  .product { max-width:430px; width:100%; margin:auto; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">NEXO<span>3D</span></div>
-    <div class="tag">WHITE EDITION</div>
-  </header>
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">NEXO<span>3D</span></a>
 
-  <section class="hero">
-    <h1>Ideas que cobran <span>forma.</span></h1>
+    <nav class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+
+    <a class="nav-button" href="#catalogo">Explorar productos ↗</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="container hero-content">
+
+    <div class="eyebrow">
+      <span class="dot"></span>
+      IMPRESIÓN 3D · WHITE EDITION
+    </div>
+
+    <h1>Ideas que cobran<br><span>forma.</span></h1>
+
     <p>
-      Figuras y objetos impresos en 3D.<br>
-      Diseñados para convertir tus ideas en realidad.
+      Descubre figuras y objetos creados mediante impresión 3D.
+      Tecnología, creatividad y diseño en cada pieza.
     </p>
-  </section>
 
-  <main class="catalog">
-    <h2>Catálogo de productos</h2>
+    <div class="hero-actions">
+      <a href="#catalogo" class="primary-btn">✦ Ver catálogo</a>
+      <a href="#nosotros" class="secondary-btn">Conocer NEXO 3D →</a>
+    </div>
 
-    <div class="products">
+  </div>
+</section>
 
-      <article class="product">
+<section class="container features reveal">
+
+  <div class="feature">
+    <div class="feature-icon">🖨️</div>
+    <div>
+      <strong>Impresión 3D</strong>
+      <small>Fabricación por capas</small>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div class="feature-icon">◇</div>
+    <div>
+      <strong>PLA blanco</strong>
+      <small>Edición disponible</small>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div class="feature-icon">📦</div>
+    <div>
+      <strong>Pedidos locales</strong>
+      <small>Consulta disponibilidad</small>
+    </div>
+  </div>
+
+</section>
+
+<section class="container catalog" id="catalogo">
+
+  <div class="section-heading reveal">
+    <div>
+      <div class="section-label">COLECCIÓN ACTUAL</div>
+      <h2>Nuestro catálogo</h2>
+      <p>Explora las piezas disponibles de NEXO 3D.</p>
+    </div>
+    <span class="tag">01 PRODUCTO</span>
+  </div>
+
+  <div class="products">
+
+    <article class="product reveal">
+
+      <div class="image-wrap">
         <img
           src="./Images/508911295_1798591619270895.jpg"
-          alt="T-Rex articulado"
-          onerror="this.onerror=null; this.alt='No se pudo cargar la imagen'; this.style.background='#333';"
+          alt="Figura T-Rex articulada"
+          loading="eager"
+          onerror="this.alt='Imagen no disponible';"
         >
+        <div class="product-tag">✦ DESTACADO</div>
+      </div>
 
-        <div class="product-info">
-          <h3>T-Rex articulado</h3>
+      <div class="product-info">
 
-          <p class="description">
-            Figura articulada impresa en PLA blanco.
-            Una pieza para coleccionar o decorar.
-          </p>
+        <h3>T-Rex articulado</h3>
 
-          <div class="price">$89 MXN</div>
+        <p class="description">
+          Figura de dinosaurio articulada. Una pieza ideal
+          para coleccionar, jugar o decorar.
+        </p>
 
-          <a
-            class="button"
-            href="https://wa.me/?text=Hola%2C%20me%20interesa%20el%20T-Rex%20articulado%20de%20NEXO%203D."
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Solicitar información
-          </a>
-
-          <p class="notice">
-            Precio y medidas de demostración.
-            Confirmar disponibilidad antes de realizar un pedido.
-          </p>
+        <div class="details">
+          <span class="detail">♧ PLA blanco</span>
+          <span class="detail">🖨️ Impresión 3D</span>
+          <span class="detail">🦖 Articulado</span>
         </div>
-      </article>
 
+        <div class="price">$89 MXN</div>
+
+        <a
+          class="order-btn"
+          href="https://wa.me/?text=Hola%2C%20me%20interesa%20el%20T-Rex%20articulado%20de%20NEXO%203D."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>✉</span> Consultar producto
+        </a>
+
+        <p class="disclaimer">
+          Precio y medidas de demostración. Confirmar precio,
+          dimensiones y disponibilidad antes de realizar un pedido.
+        </p>
+
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="about" id="nosotros">
+  <div class="container about-content reveal">
+
+    <div>
+      <div class="section-label">CONOCE NUESTRA IDEA</div>
+      <h2>Pequeñas piezas.<br><span>Grandes ideas.</span></h2>
+      <p>
+        NEXO 3D busca acercar la impresión tridimensional
+        a nuestra comunidad. Cada pieza transforma un diseño
+        digital en un objeto físico.
+      </p>
     </div>
-  </main>
 
-  <footer>
-    © 2026 NEXO 3D · Impresión 3D local
-  </footer>
+    <div class="about-box">
+      <div class="about-item">🖨️ <span>Fabricación mediante impresión 3D</span></div>
+      <div class="about-item">◇ <span>Material PLA blanco disponible</span></div>
+      <div class="about-item">📍 <span>Atención local</span></div>
+      <div class="about-item">💬 <span>Pedidos bajo consulta</span></div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">NEXO<span style="color:#43edaa">3D</span></div>
+  <p>Diseño que cobra forma.</p>
+  <p style="margin-top:12px">© 2026 NEXO 3D. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+</script>
 
 </body>
 </html>
