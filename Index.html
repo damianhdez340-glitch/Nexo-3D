@@ -27,7 +27,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #22252c;
+      border-bottom: 1px solid #252832;
       background: #0c0d11;
     }
 
@@ -43,7 +43,7 @@
 
     .header-label {
       color: #a0a0a8;
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 2px;
     }
 
@@ -68,7 +68,6 @@
 
     .hero h1 {
       font-size: clamp(42px, 7vw, 76px);
-      max-width: 750px;
       line-height: 1.05;
       margin-bottom: 20px;
     }
@@ -109,7 +108,6 @@
     .count {
       color: #a5ffce;
       font-size: 13px;
-      white-space: nowrap;
     }
 
     .products {
@@ -123,7 +121,7 @@
       border: 1px solid #272a33;
       border-radius: 18px;
       overflow: hidden;
-      transition: transform .25s, border-color .25s;
+      transition: .25s;
     }
 
     .product-card:hover {
@@ -155,7 +153,7 @@
       font-size: 10px;
       font-weight: bold;
       border-radius: 5px;
-      letter-spacing: 1px;
+      z-index: 1;
     }
 
     .product-info {
@@ -223,12 +221,10 @@
       border-radius: 9px;
       font-weight: bold;
       cursor: pointer;
-      transition: .2s;
     }
 
     .order-button:hover {
       background: #d0ffe3;
-      transform: scale(1.03);
     }
 
     .notice {
@@ -344,9 +340,7 @@
           <p>Descubre nuestra colección disponible.</p>
         </div>
 
-        <div class="count" id="product-count">
-          01 PRODUCTO
-        </div>
+        <div class="count" id="product-count">01 PRODUCTO</div>
       </div>
 
       <div class="products" id="products"></div>
@@ -354,8 +348,8 @@
       <div class="notice">
         <strong>WHITE EDITION</strong><br>
         Actualmente trabajamos con PLA blanco.
-        Los tiempos y dimensiones mostrados son estimaciones
-        de demostración y se confirmarán antes de cada pedido.
+        Los precios, dimensiones y tiempos de esta demostración
+        son ficticios y se confirmarán antes de cada pedido.
       </div>
     </section>
   </main>
@@ -378,27 +372,23 @@
         height: 7,
         printTime: 200,
         material: "PLA blanco",
-        description:
-          "Un pequeño dinosaurio articulado para tu colección.",
-        available: true
+        description: "Un pequeño dinosaurio articulado para tu colección."
       }
     ];
 
-    const productsContainer = document.getElementById("products");
+    const container = document.getElementById("products");
     const toast = document.getElementById("toast");
 
     function formatTime(minutes) {
       const hours = Math.floor(minutes / 60);
       const remaining = minutes % 60;
 
-      if (hours === 0) return `${remaining} min`;
       if (remaining === 0) return `${hours} h`;
-
       return `${hours} h ${remaining} min`;
     }
 
     function renderProducts() {
-      productsContainer.innerHTML = "";
+      container.innerHTML = "";
 
       document.getElementById("product-count").textContent =
         `${String(products.length).padStart(2, "0")} PRODUCTO${products.length === 1 ? "" : "S"}`;
@@ -407,77 +397,83 @@
         const card = document.createElement("article");
         card.className = "product-card";
 
-        card.innerHTML = `
-          <div class="product-image">
-            <span class="edition">WHITE EDITION</span>
-            <img
-              src="${product.image}"
-              alt="${product.name}"
-              onerror="this.style.display='none'; this.parentElement.style.background='#252a32';"
-            >
-          </div>
+        const image = document.createElement("img");
+        image.src = product.image;
+        image.alt = product.name;
+        image.onerror = () => {
+          image.alt = "Imagen no encontrada: " + product.image;
+          image.style.display = "none";
+          card.querySelector(".product-image").style.background = "#252a32";
+        };
 
-          <div class="product-info">
-            <h3>${product.name}</h3>
+        const imageBox = document.createElement("div");
+        imageBox.className = "product-image";
 
-            <p class="description">
-              ${product.description}
-            </p>
+        const edition = document.createElement("span");
+        edition.className = "edition";
+        edition.textContent = "WHITE EDITION";
+        imageBox.append(edition, image);
 
-            <div class="specs">
-              <div>
-                <div class="spec-label">LARGO</div>
-                <div class="spec-value">${product.length} cm</div>
-              </div>
+        const info = document.createElement("div");
+        info.className = "product-info";
 
-              <div>
-                <div class="spec-label">ALTO</div>
-                <div class="spec-value">${product.height} cm</div>
-              </div>
+        const title = document.createElement("h3");
+        title.textContent = product.name;
 
-              <div>
-                <div class="spec-label">IMPRESIÓN</div>
-                <div class="spec-value">${formatTime(product.printTime)}</div>
-              </div>
+        const description = document.createElement("p");
+        description.className = "description";
+        description.textContent = product.description;
 
-              <div>
-                <div class="spec-label">MATERIAL</div>
-                <div class="spec-value">${product.material}</div>
-              </div>
-            </div>
+        const specs = document.createElement("div");
+        specs.className = "specs";
 
-            <div class="product-bottom">
-              <div class="price">
-                $${product.price}
-                <small>MXN · Precio de prueba</small>
-              </div>
+        const values = [
+          ["LARGO", product.length + " cm"],
+          ["ALTO", product.height + " cm"],
+          ["IMPRESIÓN", formatTime(product.printTime)],
+          ["MATERIAL", product.material]
+        ];
 
-              <button
-                class="order-button"
-                onclick="requestProduct(${product.id})"
-              >
-                Solicitar
-              </button>
-            </div>
-          </div>
-        `;
+        values.forEach(([label, value]) => {
+          const item = document.createElement("div");
+          const small = document.createElement("div");
+          const strong = document.createElement("div");
 
-        productsContainer.appendChild(card);
+          small.className = "spec-label";
+          small.textContent = label;
+          strong.className = "spec-value";
+          strong.textContent = value;
+
+          item.append(small, strong);
+          specs.appendChild(item);
+        });
+
+        const bottom = document.createElement("div");
+        bottom.className = "product-bottom";
+
+        const price = document.createElement("div");
+        price.className = "price";
+        price.innerHTML = `$${product.price}<small>MXN · Precio de prueba</small>`;
+
+        const button = document.createElement("button");
+        button.className = "order-button";
+        button.textContent = "Solicitar";
+        button.addEventListener("click", () => requestProduct(product.id));
+
+        bottom.append(price, button);
+        info.append(title, description, specs, bottom);
+        card.append(imageBox, info);
+        container.appendChild(card);
       });
     }
 
     function requestProduct(id) {
       const product = products.find(item => item.id === id);
-
       if (!product) return;
 
-      showToast(
-        `¡${product.name} seleccionado! Próximamente podrás enviar tu pedido.`
-      );
-    }
+      toast.textContent =
+        `${product.name} seleccionado. Próximamente podrás enviar tu pedido.`;
 
-    function showToast(message) {
-      toast.textContent = message;
       toast.classList.add("show");
 
       setTimeout(() => {
