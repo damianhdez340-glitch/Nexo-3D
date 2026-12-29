@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0d">
+  <title>NEXO 3D | Figuras impresas en 3D</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #090a0d;
+      color: #f5f5f5;
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+    }
+
+    header {
+      height: 76px;
+      padding: 0 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #252832;
+      background: #0c0d11;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: #a5ffce;
+    }
+
+    .header-label {
+      color: #a0a0a8;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .hero {
+      padding: 85px 7% 65px;
+      background:
+        radial-gradient(ellipse at 80% 30%, #17362955, transparent 45%),
+        #090a0d;
+    }
+
+    .tag {
+      display: inline-block;
+      color: #a5ffce;
+      border: 1px solid #315c47;
+      background: #14251c;
+      padding: 8px 13px;
+      border-radius: 30px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #a5ffce;
+    }
+
+    .hero p {
+      color: #a1a1aa;
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 500px;
+    }
+
+    .catalog {
+      padding: 35px 7% 100px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 30px;
+      gap: 20px;
+    }
+
+    .section-heading h2 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .section-heading p {
+      color: #85858e;
+      font-size: 14px;
+    }
+
+    .count {
+      color: #a5ffce;
+      font-size: 13px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 340px));
+      gap: 25px;
+    }
+
+    .product-card {
+      background: #111319;
+      border: 1px solid #272a33;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: #a5ffce;
+    }
+
+    .product-image {
+      height: 250px;
+      background: #191c22;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 15px;
+    }
+
+    .edition {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #a5ffce;
+      color: #08140e;
+      padding: 7px 10px;
+      font-size: 10px;
+      font-weight: bold;
+      border-radius: 5px;
+      z-index: 1;
+    }
+
+    .product-info {
+      padding: 22px;
+    }
+
+    .product-info h3 {
+      font-size: 21px;
+      margin-bottom: 9px;
+    }
+
+    .description {
+      color: #92939d;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      border-top: 1px solid #292c34;
+      border-bottom: 1px solid #292c34;
+      padding: 17px 0;
+      margin-bottom: 20px;
+    }
+
+    .spec-label {
+      color: #777b85;
+      font-size: 11px;
+      margin-bottom: 5px;
+    }
+
+    .spec-value {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price {
+      font-size: 27px;
+      font-weight: 900;
+    }
+
+    .price small {
+      display: block;
+      font-size: 10px;
+      color: #85858e;
+      font-weight: normal;
+      margin-top: 3px;
+    }
+
+    .order-button {
+      border: none;
+      background: #a5ffce;
+      color: #08140e;
+      padding: 13px 17px;
+      border-radius: 9px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .order-button:hover {
+      background: #d0ffe3;
+    }
+
+    .notice {
+      margin-top: 30px;
+      padding: 17px;
+      border: 1px solid #373b44;
+      background: #111319;
+      border-radius: 12px;
+      color: #999da7;
+      font-size: 12px;
+      line-height: 1.6;
+      max-width: 700px;
+    }
+
+    footer {
+      border-top: 1px solid #242730;
+      padding: 30px 7%;
+      color: #777b85;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #a5ffce;
+      color: #08140e;
+      padding: 15px 22px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      opacity: 0;
+      transition: .3s;
+      z-index: 10;
+      text-align: center;
+      width: max-content;
+      max-width: 90%;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 0 5%;
+      }
+
+      .header-label {
+        font-size: 9px;
+      }
+
+      .hero {
+        padding: 65px 6% 55px;
+      }
+
+      .catalog {
+        padding: 25px 6% 70px;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      .product-image {
+        height: 270px;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">NEXO<span>3D</span></div>
+    <div class="header-label">IMPRESIÓN 3D · WHITE EDITION</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="tag">DISEÑADO PARA TU IMAGINACIÓN</div>
+
+      <h1>
+        Pequeñas figuras.<br>
+        <span>Grandes ideas.</span>
+      </h1>
+
+      <p>
+        Descubre figuras impresas en 3D, selecciona tu favorita
+        y solicita la tuya. Cada pieza se prepara bajo pedido.
+      </p>
+    </section>
+
+    <section class="catalog">
+      <div class="section-heading">
+        <div>
+          <h2>Catálogo</h2>
+          <p>Descubre nuestra colección disponible.</p>
+        </div>
+
+        <div class="count" id="product-count">01 PRODUCTO</div>
+      </div>
+
+      <div class="products" id="products"></div>
+
+      <div class="notice">
+        <strong>WHITE EDITION</strong><br>
+        Actualmente trabajamos con PLA blanco.
+        Los precios, dimensiones y tiempos de esta demostración
+        son ficticios y se confirmarán antes de cada pedido.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 NEXO 3D</div>
+    <div>Figuras impresas en 3D · White Edition</div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "T-Rex articulado",
+        image: "images/508911295_1798591619270895.jpg",
+        price: 89,
+        length: 12,
+        height: 7,
+        printTime: 200,
+        material: "PLA blanco",
+        description: "Un pequeño dinosaurio articulado para tu colección."
+      }
+    ];
+
+    const container = document.getElementById("products");
+    const toast = document.getElementById("toast");
+
+    function formatTime(minutes) {
+      const hours = Math.floor(minutes / 60);
+      const remaining = minutes % 60;
+
+      if (remaining === 0) return `${hours} h`;
+      return `${hours} h ${remaining} min`;
+    }
+
+    function renderProducts() {
+      container.innerHTML = "";
+
+      document.getElementById("product-count").textContent =
+        `${String(products.length).padStart(2, "0")} PRODUCTO${products.length === 1 ? "" : "S"}`;
+
+      products.forEach(product => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+
+        const image = document.createElement("img");
+        image.src = product.image;
+        image.alt = product.name;
+        image.onerror = () => {
+          image.alt = "Imagen no encontrada: " + product.image;
+          image.style.display = "none";
+          card.querySelector(".product-image").style.background = "#252a32";
+        };
+
+        const imageBox = document.createElement("div");
+        imageBox.className = "product-image";
+
+        const edition = document.createElement("span");
+        edition.className = "edition";
+        edition.textContent = "WHITE EDITION";
+        imageBox.append(edition, image);
+
+        const info = document.createElement("div");
+        info.className = "product-info";
+
+        const title = document.createElement("h3");
+        title.textContent = product.name;
+
+        const description = document.createElement("p");
+        description.className = "description";
+        description.textContent = product.description;
+
+        const specs = document.createElement("div");
+        specs.className = "specs";
+
+        const values = [
+          ["LARGO", product.length + " cm"],
+          ["ALTO", product.height + " cm"],
+          ["IMPRESIÓN", formatTime(product.printTime)],
+          ["MATERIAL", product.material]
+        ];
+
+        values.forEach(([label, value]) => {
+          const item = document.createElement("div");
+          const small = document.createElement("div");
+          const strong = document.createElement("div");
+
+          small.className = "spec-label";
+          small.textContent = label;
+          strong.className = "spec-value";
+          strong.textContent = value;
+
+          item.append(small, strong);
+          specs.appendChild(item);
+        });
+
+        const bottom = document.createElement("div");
+        bottom.className = "product-bottom";
+
+        const price = document.createElement("div");
+        price.className = "price";
+        price.innerHTML = `$${product.price}<small>MXN · Precio de prueba</small>`;
+
+        const button = document.createElement("button");
+        button.className = "order-button";
+        button.textContent = "Solicitar";
+        button.addEventListener("click", () => requestProduct(product.id));
+
+        bottom.append(price, button);
+        info.append(title, description, specs, bottom);
+        card.append(imageBox, info);
+        container.appendChild(card);
+      });
+    }
+
+    function requestProduct(id) {
+      const product = products.find(item => item.id === id);
+      if (!product) return;
+
+      toast.textContent =
+        `${product.name} seleccionado. Próximamente podrás enviar tu pedido.`;
+
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    renderProducts();
+  </script>
+
+</body>
+</html>
